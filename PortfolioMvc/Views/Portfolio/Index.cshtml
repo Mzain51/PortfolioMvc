@@ -1,0 +1,85 @@
+﻿@model PortfolioMvc.Models.Employee
+@{
+    ViewData["Title"] = "Portfolio";
+}
+
+<h2>My Portfolio</h2>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <a class="navbar-brand" href="#">Portfolio</a>
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="#summarySection">Summary</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skillsSection">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#educationSection">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experienceSection">Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projectsSection">Projects</a></li>
+    </ul>
+</nav>
+
+<!-- Employee Info -->
+<div class="text-center mb-4">
+    <h3>@Model.FullName</h3>
+</div>
+
+<!-- Sections -->
+<section id="summarySection" class="mb-5">
+    <h4>Summary</h4>
+    <p>@Model.Summary?.Description</p>
+</section>
+
+<section id="skillsSection" class="mb-5">
+    <h4>Skills</h4>
+    <ul class="list-group">
+        @foreach (var skill in Model.Skills ?? new List<PortfolioMvc.Models.Skill>())
+        {
+            <li class="list-group-item">@skill.Name</li>
+        }
+    </ul>
+</section>
+
+<section id="educationSection" class="mb-5">
+    <h4>Education</h4>
+    <ul class="list-group">
+        @foreach (var ed in Model.Educations ?? new List<PortfolioMvc.Models.Education>())
+        {
+            <li class="list-group-item">@ed.Degree - @ed.Institution (@ed.Year)</li>
+        }
+    </ul>
+</section>
+
+<section id="experienceSection" class="mb-5">
+    <h4>Experience</h4>
+    <ul class="list-group">
+        @foreach (var ex in Model.Experiences ?? new List<PortfolioMvc.Models.Experience>())
+        {
+            <li class="list-group-item"><b>@ex.JobTitle</b> at @ex.Company (@ex.Duration)</li>
+        }
+    </ul>
+</section>
+
+<section id="projectsSection" class="mb-5">
+    <h4>Projects</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Technologies</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Projects ?? new List<PortfolioMvc.Models.Project>())
+            {
+                <tr>
+                    <td>@p.Title</td>
+                    <td>@p.Description</td>
+                    <td>@p.Technologies</td>
+                    <td><a href="#">@p.Link</a></td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
